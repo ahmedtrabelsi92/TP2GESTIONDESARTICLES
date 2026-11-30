@@ -1,0 +1,13 @@
+@{
+    ViewBag.Title = "Erreur - Introuvable";
+}
+
+<div class="alert alert-danger mt-3" role="alert">
+    <h4 class="alert-heading">Introuvable !</h4>
+    <hr />
+    <p>@(ViewBag.ErrorMessage ?? "La ressource demandée est introuvable.")</p>
+</div>
+
+<a asp-action="Index" asp-controller="Home" class="btn btn-outline-primary" style="width:auto">
+    Cliquez ici pour revenir à la page d'accueil
+</a>

@@ -1,0 +1,60 @@
+@using Microsoft.AspNetCore.Identity
+@model IEnumerable<IdentityRole>
+
+@{
+    ViewBag.Title = "Liste des rôles";
+}
+
+<h1>Tous les rôles</h1>
+
+@if (Model.Any())
+{
+    <a class="btn btn-primary mb-3" style="width:auto" asp-action="CreateRole" asp-controller="Admin">Ajouter un nouveau rôle</a>
+
+    foreach (var role in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header">
+                Rôle ID : @role.Id
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">@role.Name</h5>
+            </div>
+            <div class="card-footer">
+                <form asp-action="DeleteRole" asp-route-id="@role.Id" method="post">
+                    <a class="btn btn-primary" asp-action="EditRole" asp-controller="Admin" asp-route-id="@role.Id">Modifier</a>
+
+                    <span id="deleteSpan_@role.Id">
+                        <a href="#" class="btn btn-danger" onclick="confirmDelete('@role.Id', true)">Supprimer</a>
+                    </span>
+
+                    <span id="confirmDeleteSpan_@role.Id" style="display:none">
+                        <span>Êtes-vous sûr de vouloir supprimer ?</span>
+                        <button type="submit" class="btn btn-danger">Oui</button>
+                        <a href="#" class="btn btn-primary" onclick="confirmDelete('@role.Id', false)">Non</a>
+                    </span>
+                </form>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="card">
+        <div class="card-header">
+            Aucun rôle créé pour le moment
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">
+                Utilisez le bouton ci-dessous pour créer un rôle
+            </h5>
+            <a class="btn btn-primary" style="width:auto" asp-controller="Admin" asp-action="CreateRole">
+                Créer un rôle
+            </a>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/CustomScript.js"></script>
+}
